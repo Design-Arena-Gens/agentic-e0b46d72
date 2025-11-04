@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語学習 - Japanese Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="sakuraCanvas"></canvas>
+
+    <div class="container">
+        <header class="glass-header">
+            <h1 class="gradient-text">日本語マスター</h1>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="dashboard">
+                    <span class="icon">🌸</span>
+                    <span>ダッシュボード</span>
+                </button>
+                <button class="nav-btn" data-view="flashcards">
+                    <span class="icon">🎴</span>
+                    <span>フラッシュカード</span>
+                </button>
+                <button class="nav-btn" data-view="stories">
+                    <span class="icon">📖</span>
+                    <span>ストーリー</span>
+                </button>
+                <button class="nav-btn" data-view="games">
+                    <span class="icon">🎮</span>
+                    <span>ゲーム</span>
+                </button>
+            </nav>
+        </header>
+
+        <main id="mainContent">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view active">
+                <div class="constellation-nav">
+                    <svg id="constellationSVG" width="100%" height="600" viewBox="0 0 800 600">
+                        <defs>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                    </svg>
+                </div>
+
+                <aside class="glass-stack left">
+                    <div class="stack-card">
+                        <h3>今日の進捗</h3>
+                        <div class="progress-ring">
+                            <svg width="120" height="120">
+                                <circle cx="60" cy="60" r="50" class="progress-bg"/>
+                                <circle cx="60" cy="60" r="50" class="progress-fill" id="progressCircle"/>
+                            </svg>
+                            <span class="progress-text">75%</span>
+                        </div>
+                        <p class="stat">25/30 単語学習済み</p>
+                    </div>
+                    <div class="stack-card">
+                        <h3>ストリーク</h3>
+                        <div class="streak-display">
+                            <span class="streak-number">🔥 14</span>
+                            <span class="streak-label">日連続</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <aside class="glass-stack right">
+                    <div class="stack-card">
+                        <h3>AI アシスタント</h3>
+                        <div class="ai-avatar">🤖</div>
+                        <p>今日も一緒に頑張りましょう！</p>
+                        <button class="neon-btn">チャットを開始</button>
+                    </div>
+                    <div class="stack-card">
+                        <h3>おすすめ</h3>
+                        <ul class="recommendations">
+                            <li>動詞の活用練習</li>
+                            <li>JLPT N3 単語</li>
+                            <li>日常会話ストーリー</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Flashcards View -->
+            <div id="flashcardsView" class="view">
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front glass-card">
+                                <div class="card-content">
+                                    <h2 class="japanese-text">食べる</h2>
+                                    <p class="reading">たべる</p>
+                                </div>
+                            </div>
+                            <div class="flashcard-back glass-card">
+                                <div class="card-content">
+                                    <h2>to eat</h2>
+                                    <p class="example japanese-text">ご飯を食べます</p>
+                                    <p class="example-translation">I eat rice</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="control-btn" id="prevCard">⬅️ 前</button>
+                        <button class="control-btn flip" id="flipCard">回転</button>
+                        <button class="control-btn" id="nextCard">次 ➡️</button>
+                    </div>
+                    <div class="flashcard-progress">
+                        <span id="cardCounter">1 / 20</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stories View -->
+            <div id="storiesView" class="view">
+                <div class="stories-grid">
+                    <div class="story-card glass-card">
+                        <div class="story-image">🏯</div>
+                        <h3>古代の伝説</h3>
+                        <p class="story-level">中級 - N3</p>
+                        <p class="story-desc">侍と桜の物語</p>
+                        <button class="neon-btn">読む</button>
+                    </div>
+                    <div class="story-card glass-card">
+                        <div class="story-image">🍜</div>
+                        <h3>ラーメン屋さん</h3>
+                        <p class="story-level">初級 - N5</p>
+                        <p class="story-desc">日常会話の練習</p>
+                        <button class="neon-btn">読む</button>
+                    </div>
+                    <div class="story-card glass-card">
+                        <div class="story-image">🗼</div>
+                        <h3>東京旅行</h3>
+                        <p class="story-level">中級 - N4</p>
+                        <p class="story-desc">観光と文化</p>
+                        <button class="neon-btn">読む</button>
+                    </div>
+                    <div class="story-card glass-card ai-generated">
+                        <div class="story-image">✨</div>
+                        <h3>AIストーリー生成</h3>
+                        <p class="story-level">カスタム</p>
+                        <p class="story-desc">あなただけの物語を作成</p>
+                        <button class="neon-btn special">生成する</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games View -->
+            <div id="gamesView" class="view">
+                <div class="games-grid">
+                    <div class="game-card glass-card">
+                        <div class="game-icon">🎯</div>
+                        <h3>漢字マッチング</h3>
+                        <p>漢字とその読み方を合わせよう</p>
+                        <button class="neon-btn">プレイ</button>
+                    </div>
+                    <div class="game-card glass-card">
+                        <div class="game-icon">⚡</div>
+                        <h3>スピードクイズ</h3>
+                        <p>時間内に答えよう</p>
+                        <button class="neon-btn">プレイ</button>
+                    </div>
+                    <div class="game-card glass-card">
+                        <div class="game-icon">🎨</div>
+                        <h3>漢字ドロー</h3>
+                        <p>漢字を書いて練習</p>
+                        <button class="neon-btn">プレイ</button>
+                    </div>
+                    <div class="game-card glass-card">
+                        <div class="game-icon">🎭</div>
+                        <h3>会話シミュレーター</h3>
+                        <p>AIと日本語で会話</p>
+                        <button class="neon-btn">プレイ</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="edge-drawer left" id="leftDrawer">
+            <button class="drawer-toggle" data-drawer="left">📚</button>
+            <div class="drawer-content glass-card">
+                <h3>学習ノート</h3>
+                <div class="notes-list">
+                    <div class="note-item">
+                        <p class="japanese-text">動詞の活用が難しい</p>
+                        <span class="note-date">2時間前</span>
+                    </div>
+                    <div class="note-item">
+                        <p class="japanese-text">助詞の使い方メモ</p>
+                        <span class="note-date">1日前</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edge-drawer right" id="rightDrawer">
+            <button class="drawer-toggle" data-drawer="right">📊</button>
+            <div class="drawer-content glass-card">
+                <h3>統計</h3>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span class="stat-label">学習時間</span>
+                        <span class="stat-value">42時間</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">習得単語</span>
+                        <span class="stat-value">847</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">完了レッスン</span>
+                        <span class="stat-value">156</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
